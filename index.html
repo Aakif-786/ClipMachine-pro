@@ -530,7 +530,7 @@ $('refreshTrends').onclick = async () => {
   $('refreshTrends').disabled = true;
   $('trendSource').textContent = 'Live India trends fetch ho rahe hain...';
   try {
-    const d = await (await api('trends')).json();
+    const d = await api('trends');
     renderTrends(d.trends || DEFAULT_TRENDS);
     $('trendSource').textContent = `Source: ${d.source || 'India Trends'}`;
   } catch {
@@ -546,7 +546,7 @@ document.querySelectorAll('[data-idea]').forEach(btn => {
     const t = btn.getAttribute('data-idea');
     $('ideaMsg').textContent = 'Free AI idea laa raha hai...';
     try {
-      const d = await (await api('ideas?type=' + encodeURIComponent(t))).json();
+      const d = await api('ideas?type=' + encodeURIComponent(t));
       $('topic').value = d.idea.slice(0, 80);
       $('ideaMsg').textContent = `Loaded (${d.source}) — ab Auto-Pilot dabao!`;
     } catch (e) {
@@ -1159,7 +1159,7 @@ async function loadRemoteBg(mode) {
   setStatus('msg3', mode === 'ai' ? 'Free AI background ban raha hai...' : 'Free stock photo search ho rahi hai...', 'mute');
   try {
     const q = topic || $('topic2').value.trim() || 'neon aesthetic';
-    const d = await (await api(`media?q=${encodeURIComponent(q)}&mode=${mode}`)).json();
+    const d = await api(`media?q=${encodeURIComponent(q)}&mode=${mode}`);
     const url = d.items?.[0]?.url;
     if (!url) throw new Error('Image nahi mili');
     bgEl = await loadCorsImage(url);
@@ -1329,7 +1329,7 @@ $('autopilotBtn').onclick = async () => {
   setStatus('autoMsg', 'Auto-Pilot chalu: Trending topic + AI script + AI background + Voice taiyaar ho raha hai...', 'mute');
   try {
     const customTopic = $('topic').value.trim();
-    const d = await (await api('autopilot', { topic: customTopic })).json();
+    const d = await api('autopilot', { topic: customTopic });
     topic = d.topic;
     $('topic2').value = d.topic;
     $('script').value = d.lines.join('\n');
@@ -1390,7 +1390,7 @@ async function loadCloud(provider) {
   const list = $('cloudList');
   list.textContent = '';
   try {
-    const d = await (await api(provider)).json();
+    const d = await api(provider);
     const items = d.items || [];
     if (!items.length) return setStatus('cloudMsg', `${provider} par abhi koi Reel saved nahi hai`, 'mute');
     items.forEach(item => {
@@ -1447,18 +1447,29 @@ $('webShare').onclick = async () => {
   }
 };
 
+const API_BASE = "https://clipmachine-pro.vercel.app";
+
 async function api(path, body) {
-  const apiBase = jget('cm-api-base', '').replace(/\/+$/, '');
-  const r = await fetch((apiBase ? apiBase + '/api/' : '/api/') + path, {
+  const apiBase = (jget('cm-api-base', '') || API_BASE).replace(/\/+$/, '');
+  const r = await fetch(`${apiBase}/api/${path}`, {
     method: body ? 'POST' : 'GET',
     headers: { 'content-type': 'application/json', 'x-app-password': jget('cm-pw', '') },
     body: body && JSON.stringify(body)
   });
-  if (!r.ok) {
-    const err = await r.json().catch(() => ({}));
-    throw new Error(err.error || 'Server error ' + r.status);
+  const responseText = await r.text();
+  if ((r.headers.get('content-type') || '').toLowerCase().includes('text/html') || responseText.trimStart().startsWith('<')) {
+    throw new Error('API se HTML page mila, JSON nahi. API URL ya Vercel deployment check karein.');
   }
-  return r;
+  let data;
+  try {
+    data = JSON.parse(responseText);
+  } catch {
+    throw new Error('API ne valid JSON response nahi diya.');
+  }
+  if (!r.ok) {
+    throw new Error(data.error || 'Server error ' + r.status);
+  }
+  return data;
 }
 
 function syncEngineUI() {
@@ -1487,7 +1498,7 @@ syncEngineUI();
 
 async function loadVoices() {
   try {
-    const d = await (await api('voices')).json();
+    const d = await api('voices');
     const sel = $('voiceSel');
     const savedId = jget('cm-voice', '') || d.defaultId || '';
     sel.textContent = '';
@@ -1525,7 +1536,7 @@ async function refresh() {
     return true;
   }
   try {
-    cr = await (await api('credit')).json();
+    cr = await api('credit');
     const low = cr.remaining < 100;
     $('badge').textContent = low ? 'Credit khatam' : done() ? 'Ban gaya' : '1 video baki';
     $('credit').textContent = low ? MONTH : `${cr.remaining} characters bache hain (${cr.days} din me naya credit)`;
@@ -1545,7 +1556,7 @@ $('run').onclick = async () => {
   $('run').disabled = true;
   setStatus('msg1', 'AI script likh raha hai...', 'mute');
   try {
-    const d = await (await api('script', { topic: v, tone: $('tone').value, writer: $('writerEngine').value })).json();
+    const d = await api('script', { topic: v, tone: $('tone').value, writer: $('writerEngine').value });
     topic = v;
     $('script').value = d.lines.join('\n');
     apply();
