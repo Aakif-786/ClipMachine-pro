@@ -1,0 +1,1772 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>ClipMachine Pro — Auto-Pilot AI Reel Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09061a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2309061a'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='38'>🎬</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Mukta:wght@400;600;700;800&family=Teko:wght@600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09061a;--panel:#140f2e;--panel2:#1c1540;--line:#2e2560;--text:#f1eeff;--mute:#a9a1d1;--p:#b026ff;--b:#1f8bff;--ok:#2dd4bf;--warn:#fbbf24;--err:#f87171;--grad:linear-gradient(100deg,var(--p),var(--b))}
+*{box-sizing:border-box;margin:0}
+html{overscroll-behavior-y:contain;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:16px/1.5 Mukta,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden}
+main{max-width:480px;margin:auto;padding:18px 16px 112px}
+h1,h2,h3,.logo{font-family:Unbounded,system-ui,sans-serif;line-height:1.25}
+h1{font-size:1.6rem;margin:14px 0 8px}
+h2{font-size:1.25rem;margin:12px 0}
+h3{margin-top:20px;font-size:1rem}
+p,.mute{color:var(--mute)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.err{color:var(--err)}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-weight:800;font-size:1.05rem;background:var(--grad);-webkit-background-clip:text;color:transparent}
+.badge{border:1px solid var(--p);border-radius:99px;padding:4px 12px;font-size:.78rem;white-space:nowrap}
+label{display:block;margin:12px 0 6px;font-weight:600}
+input,select,textarea{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font:inherit;font-size:16px;min-height:44px}
+input[type=range]{padding:0;min-height:32px;accent-color:var(--p);background:transparent;border:0}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font:600 .95rem Mukta,system-ui,sans-serif;color:var(--text);cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:44px;transition:transform .1s ease,opacity .15s ease}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.go{width:100%;margin-top:14px;background:var(--grad);border:0;color:#fff;box-shadow:0 0 24px #7b3cff66}
+.auto-btn{width:100%;margin-top:12px;background:linear-gradient(100deg,#ff2e93,#b026ff,#1f8bff);border:0;color:#fff;font-weight:800;font-size:1.05rem;padding:14px;box-shadow:0 0 28px #b026ff88}
+.sec{background:var(--panel2)}
+.danger{border-color:#ef444466;color:var(--err)}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{padding:7px 13px;border-radius:99px;font-weight:400;min-height:38px}
+.flex-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:22px}
+.flex-head h2{margin:0}
+.mini-btn{padding:6px 12px;min-height:36px;font-size:.85rem;border-radius:10px}
+#trends,#cloudList{display:grid;gap:8px;margin-top:12px}
+#trends button,#cloudList button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%}
+#trends small,#cloudList small{color:var(--b);white-space:nowrap;font-weight:600}
+video{width:100%;max-height:66vh;border-radius:20px;margin-top:12px;background:#000}
+.row{display:grid;gap:8px;margin-top:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.studio-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px}
+.studio-card h3{margin-top:0;font-size:.95rem;color:#fff}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #2e256066}
+.toggle-row:last-child{border-bottom:0}
+.toggle-row label{margin:0;font-weight:600;flex:1}
+.toggle-row input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:var(--p);cursor:pointer}
+.slider-row{margin-top:10px}
+.slider-row .small-meta{margin-top:0}
+.pw-wrap{display:flex;gap:8px;align-items:center}
+.pw-wrap input{flex:1}
+.pw-wrap button{white-space:nowrap;padding:10px 14px}
+.q-item{display:flex;gap:8px;align-items:center}
+.q-item .q-load{flex:1;text-align:left}
+.q-item .q-del{min-width:44px;color:var(--err)}
+.row a{color:var(--text);text-align:center;border:1px solid var(--line);border-radius:14px;padding:11px;background:var(--panel);text-decoration:none;min-height:44px;display:flex;align-items:center;justify-content:center}
+[hidden]{display:none!important}
+section{display:none}
+section.on{display:block}
+.reel-wrap{position:relative;aspect-ratio:9/16;max-height:60vh;margin:auto;border-radius:26px;overflow:hidden;cursor:pointer;background:#100a28;box-shadow:0 0 34px #7b3cff55}
+.reel-wrap canvas{width:100%;height:100%;display:block}
+.reel-hint{position:absolute;left:14px;right:14px;bottom:20px;text-align:center;font-size:.82rem;color:#fff;text-shadow:0 1px 6px #000;pointer-events:none;background:#00000066;padding:4px 10px;border-radius:99px;width:fit-content;margin:auto}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;background:var(--panel);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:10}
+nav a{flex:1;max-width:110px;text-align:center;color:var(--mute);text-decoration:none;padding:9px 4px;border-radius:12px;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:600}
+nav a.on{background:var(--grad);color:#fff}
+.status{min-height:24px;margin-top:8px;text-align:center}
+.small-meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:.88rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="logo">ClipMachine Pro</span>
+  <span class="badge" id="badge">Auto-Pilot Ready</span>
+</header>
+
+<section id="home">
+  <p id="today" style="font:800 1.35rem/1.3 Unbounded,system-ui,sans-serif;color:var(--text);margin-top:14px">Unlimited AI Reel Studio</p>
+  <h1>1-Click Auto-Pilot Reel</h1>
+  <p>Kuch manually karne ki zaroorat nahi — ek tap me Trending Topic, Hindi Script, AI Background, Sarvam/Free Voice, VFX, SFX &amp; Cloud Sync sab apne aap hoga!</p>
+
+  <button type="button" class="auto-btn" id="autopilotBtn">🚀 1-Click Auto-Pilot Reel Banao</button>
+  <div id="autoMsg" class="mute status" role="status" aria-live="polite"></div>
+
+  <div class="studio-card">
+    <h3>Ya Custom Topic Likho (Optional)</h3>
+    <label for="topic">Topic</label>
+    <input id="topic" placeholder="Khali chhodo to Auto-Pilot khud trend chunega" maxlength="80">
+    <button type="button" class="go" id="start">Manual Step-by-Step Chalo</button>
+    <div class="chips" aria-label="Quick topics">
+      <button type="button">Study tips</button>
+      <button type="button">Ghar par fitness</button>
+      <button type="button">AI kya hai</button>
+      <button type="button">SIP aur mutual funds</button>
+    </div>
+  </div>
+
+  <div class="studio-card">
+    <h3>Free Viral Idea Generator (1-Tap)</h3>
+    <div class="row3">
+      <button type="button" class="sec mini-btn" data-idea="fact">🤯 Fact</button>
+      <button type="button" class="sec mini-btn" data-idea="advice">💡 Advice</button>
+      <button type="button" class="sec mini-btn" data-idea="joke">😂 Joke</button>
+    </div>
+    <div id="ideaMsg" class="mute status" role="status" aria-live="polite" style="margin-top:4px;min-height:20px;font-size:.88rem"></div>
+  </div>
+
+  <div class="flex-head">
+    <h2>Trending Topics (India)</h2>
+    <button type="button" class="sec mini-btn" id="refreshTrends">Live Refresh</button>
+  </div>
+  <p id="trendSource" style="font-size:.88rem">Tap karke seedha script banao.</p>
+  <div id="trends"></div>
+</section>
+
+<section id="generate">
+  <h2>Script &amp; Voice Setup</h2>
+  <label for="topic2">Topic</label>
+  <input id="topic2" placeholder="Apna topic likho" maxlength="80">
+
+  <label for="tone">Andaaz (Tone)</label>
+  <select id="tone">
+    <option value="Josh wala">Josh wala (High Energy)</option>
+    <option value="Simple samjhane wala">Simple samjhane wala</option>
+    <option value="Kahani jaisa">Kahani jaisa (Storytelling)</option>
+    <option value="Tez aur crisp facts">Tez aur crisp facts</option>
+  </select>
+
+  <label for="writerEngine">Script AI Engine</label>
+  <select id="writerEngine">
+    <option value="auto">Auto (Gemini Pro -> Pollinations Free AI)</option>
+    <option value="free">Free AI Writer (No API Key Needed)</option>
+  </select>
+
+  <label for="voiceEngine">AI Voice Engine</label>
+  <select id="voiceEngine">
+    <option value="free">Free AI Voice (Unlimited — No Key)</option>
+    <option value="sarvam">Sarvam AI Bulbul v2 (Realistic Indian Hindi)</option>
+    <option value="elevenlabs">ElevenLabs Pro Voice (API Key + Credit)</option>
+  </select>
+
+  <div id="sarvamWrap" hidden>
+    <div class="row2">
+      <div>
+        <label for="sarvamSpeaker">Sarvam Speaker</label>
+        <select id="sarvamSpeaker">
+          <option value="anushka">Anushka (Female)</option>
+          <option value="abhilash">Abhilash (Male)</option>
+          <option value="manisha">Manisha (Female)</option>
+          <option value="karun">Karun (Male)</option>
+          <option value="hitesh">Hitesh (Male)</option>
+          <option value="vidya">Vidya (Female)</option>
+        </select>
+      </div>
+      <div>
+        <label for="sarvamLang">Sarvam Language</label>
+        <select id="sarvamLang">
+          <option value="hi-IN">Hindi (hi-IN)</option>
+          <option value="en-IN">Indian English (en-IN)</option>
+          <option value="ta-IN">Tamil (ta-IN)</option>
+          <option value="te-IN">Telugu (te-IN)</option>
+          <option value="bn-IN">Bengali (bn-IN)</option>
+          <option value="mr-IN">Marathi (mr-IN)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="freeLangWrap">
+    <label for="voiceLang">Free Voice Language</label>
+    <select id="voiceLang">
+      <option value="hi">Hindi (India)</option>
+      <option value="en-in">Indian English</option>
+      <option value="en">US English</option>
+    </select>
+  </div>
+
+  <div id="elVoiceWrap" hidden>
+    <label for="voiceSel">ElevenLabs Voice</label>
+    <select id="voiceSel"><option value="">Default Voice</option></select>
+  </div>
+
+  <button type="button" class="go" id="run">AI Script banao</button>
+  <div id="msg1" class="mute status" role="status" aria-live="polite"></div>
+</section>
+
+<section id="preview">
+  <div class="reel-wrap" id="reel" role="button" tabindex="0" aria-label="Live Reel preview play ya pause karo">
+    <canvas id="cv" width="720" height="1280"></canvas>
+    <div class="reel-hint" id="state">Live Preview ke liye tap karo</div>
+  </div>
+
+  <div class="row3">
+    <button type="button" class="go" id="copy" style="margin-top:12px">Script Copy</button>
+    <button type="button" class="sec" id="copyMeta" style="margin-top:12px">Hashtags Copy</button>
+    <button type="button" class="sec" id="enqueueBtn" style="margin-top:12px">Queue (+)</button>
+  </div>
+  <div id="msg" class="mute status" role="status" aria-live="polite"></div>
+
+  <div class="studio-card">
+    <h3>Pro Edit Studio (CapCut / Premiere Skills)</h3>
+    <div class="row2">
+      <div>
+        <label for="typoStyle">Typography Style</label>
+        <select id="typoStyle">
+          <option value="viral">Viral Yellow Pop</option>
+          <option value="pill">CapCut Pro Pill</option>
+          <option value="neon">Cyber Neon Glow</option>
+          <option value="cinematic">Cinematic Glass</option>
+        </select>
+      </div>
+      <div>
+        <label for="vfxStyle">Animated VFX</label>
+        <select id="vfxStyle">
+          <option value="dynamic">CapCut Dynamic</option>
+          <option value="glitch">Glitch &amp; Flash</option>
+          <option value="smooth">Cinematic Smooth</option>
+          <option value="clean">Minimal Clean</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="lutStyle">Color Grading (LUT)</label>
+        <select id="lutStyle">
+          <option value="none">Original</option>
+          <option value="cyber">Cyberpunk Neon</option>
+          <option value="teal">Cinematic Contrast</option>
+          <option value="warm">Warm Sunset</option>
+          <option value="bw">B&amp;W Dramatic</option>
+          <option value="vintage">Vintage Film</option>
+        </select>
+      </div>
+      <div>
+        <label for="memeStyle">Trending Meme</label>
+        <select id="memeStyle">
+          <option value="auto">Auto Viral Memes</option>
+          <option value="stonks">Stonks 📈</option>
+          <option value="mindblown">Mind Blown 🤯</option>
+          <option value="bruh">Dead / Bruh 💀</option>
+          <option value="alert">Breaking Alert 🚨</option>
+          <option value="none">None</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="capPos">Caption Position</label>
+        <select id="capPos">
+          <option value="660">Center (Default)</option>
+          <option value="440">Upper Half</option>
+          <option value="900">Lower Safe Zone</option>
+        </select>
+      </div>
+      <div>
+        <label for="capSize">Caption Size</label>
+        <select id="capSize">
+          <option value="54">Medium (54px)</option>
+          <option value="44">Compact (44px)</option>
+          <option value="64">Large Impact (64px)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="hookBadge">Top Hook Badge</label>
+        <select id="hookBadge">
+          <option value="WAIT FOR IT 👀">WAIT FOR IT 👀</option>
+          <option value="TOP 3 SECRETS 🔥">TOP 3 SECRETS 🔥</option>
+          <option value="99% LOG NAHI JANTE 🤯">99% LOG NAHI JANTE 🤯</option>
+          <option value="SAVE THIS REEL 📌">SAVE THIS REEL 📌</option>
+          <option value="">None</option>
+        </select>
+      </div>
+      <div>
+        <label for="voicePace">Voice Pace</label>
+        <select id="voicePace">
+          <option value="1.12">1.12x Fast Reel</option>
+          <option value="1.0">1.0x Natural</option>
+          <option value="1.22">1.22x High Energy</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="slider-row">
+      <div class="small-meta"><label for="voiceVol" style="margin:0">Voice Volume</label><span id="voiceVolLbl" class="mute">100%</span></div>
+      <input type="range" id="voiceVol" min="0" max="150" value="100">
+    </div>
+    <div class="slider-row">
+      <div class="small-meta"><label for="sfxVol" style="margin:0">Studio SFX (Boom + Whoosh + Ding)</label><span id="sfxVolLbl" class="mute">55%</span></div>
+      <input type="range" id="sfxVol" min="0" max="100" value="55">
+    </div>
+    <div class="slider-row">
+      <div class="small-meta"><label for="beatVol" style="margin:0">BG Lo-Fi / Trap Beat</label><span id="beatVolLbl" class="mute">14%</span></div>
+      <input type="range" id="beatVol" min="0" max="50" value="14">
+    </div>
+  </div>
+
+  <div class="studio-card">
+    <h3>Free AI &amp; Stock Backgrounds</h3>
+    <div class="row2">
+      <button type="button" class="sec" id="genAiBg">✨ AI Background (Free)</button>
+      <button type="button" class="sec" id="genStockBg">📸 Stock Photo (Free)</button>
+    </div>
+    <label for="bg">Ya phone se photo/video chuno (optional)</label>
+    <input id="bg" type="file" accept="image/*,video/*">
+    <div class="row" id="bgClearRow" hidden>
+      <button type="button" id="clearBg">Background hatao (Neon gradient lagao)</button>
+    </div>
+    <label for="memeFile">Custom Meme / Sticker photo (optional)</label>
+    <input id="memeFile" type="file" accept="image/*">
+    <div class="row" id="memeClearRow" hidden>
+      <button type="button" id="clearMeme">Custom Meme hatao</button>
+    </div>
+  </div>
+
+  <h3>Script (Har line ek scene)</h3>
+  <textarea id="script" rows="6" maxlength="600" placeholder="Yahan har line ek scene likho..."></textarea>
+  <div class="small-meta">
+    <span id="charCount" class="mute">0 / 600 characters</span>
+    <span id="estDur" class="mute">~0 sec</span>
+  </div>
+  <div class="row"><button type="button" id="apply">Badlav save karo</button></div>
+
+  <h3>Voice &amp; Quality</h3>
+  <p id="credit" class="mute" aria-live="polite">Free AI Voice active hai (unlimited)</p>
+  <div class="row2">
+    <button type="button" id="say">Voice play karo</button>
+    <button type="button" id="hush">Voice roko</button>
+  </div>
+  <label for="vidQuality">Export Bitrate / Quality</label>
+  <select id="vidQuality">
+    <option value="2500000">HD Pro (2.5 Mbps — Recommended)</option>
+    <option value="1200000">Fast / Small File (1.2 Mbps)</option>
+    <option value="4000000">Ultra Crisp (4.0 Mbps)</option>
+  </select>
+
+  <h3>9:16 Video Banao</h3>
+  <button type="button" class="go" id="make">9:16 Pro Video Banao</button>
+  <video id="vid" controls playsinline hidden></video>
+  <p id="count" class="mute" style="margin-top:8px"></p>
+
+  <div class="row" id="out" hidden>
+    <button type="button" class="go" id="dl" style="margin-top:4px">Video download karo</button>
+    <button type="button" class="sec" id="webShare" hidden>Share karo (WhatsApp / Insta)</button>
+  </div>
+
+  <div class="studio-card">
+    <h3>☁️ Cloud Sync (Supabase &amp; Firebase)</h3>
+    <div class="row2">
+      <button type="button" class="sec" id="syncSupa">Save to Supabase</button>
+      <button type="button" class="sec" id="syncFire">Save to Firebase</button>
+    </div>
+    <div class="row2" style="margin-top:8px">
+      <button type="button" class="mini-btn" id="loadSupa">Load Supabase History</button>
+      <button type="button" class="mini-btn" id="loadFire">Load Firebase History</button>
+    </div>
+    <div id="cloudMsg" class="mute status" role="status" aria-live="polite"></div>
+    <div id="cloudList"></div>
+  </div>
+
+  <div id="share" hidden>
+    <h3>Upload aur Schedule</h3>
+    <div class="row">
+      <a href="https://www.youtube.com/upload" target="_blank" rel="noopener noreferrer">YouTube Shorts par upload karo</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram Reels par upload karo</a>
+      <a href="https://publish.buffer.com/" target="_blank" rel="noopener noreferrer">Buffer me schedule karo</a>
+      <a href="https://app.metricool.com/" target="_blank" rel="noopener noreferrer">Metricool me schedule karo</a>
+    </div>
+  </div>
+  <div id="msg3" class="mute status" role="status" aria-live="polite"></div>
+
+  <h3>Kal ke liye Queue</h3>
+  <div class="row" id="queue"></div>
+</section>
+
+<section id="settings">
+  <h2>Creator Settings &amp; Automation</h2>
+  <p>API keys Vercel ke Environment Variables me rehti hain (`SARVAM_API_KEY`, `SUPABASE_URL`, `FIREBASE_PROJECT_ID`, `GEMINI_API_KEY`).</p>
+
+  <div class="studio-card">
+    <h3>1. Server Connection</h3>
+    <label for="apiBase">Backend URL (Android app ke liye)</label>
+    <input id="apiBase" type="url" inputmode="url" placeholder="https://your-project.vercel.app">
+    <p class="mute">Web app me khaali chhodein. Android app me deployed Vercel URL daalein.</p>
+    <label for="pw">App password (APP_PASSWORD)</label>
+    <div class="pw-wrap">
+      <input id="pw" type="password" autocomplete="current-password" placeholder="APP_PASSWORD daalo">
+      <button type="button" id="togglePw" aria-pressed="false" aria-label="Password dikhao">Show</button>
+    </div>
+    <button type="button" class="go" id="save">Save &amp; Check Connection</button>
+    <div id="msg2" class="mute status" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="studio-card">
+    <h3>2. Automation &amp; Cloud Preferences</h3>
+    <label for="handleInp">Creator Watermark Handle (optional)</label>
+    <input id="handleInp" placeholder="@yourchannel" maxlength="32">
+
+    <div class="toggle-row" style="margin-top:10px">
+      <label for="autoDl">Auto-Download Video after Render</label>
+      <input type="checkbox" id="autoDl" checked>
+    </div>
+    <div class="toggle-row">
+      <label for="autoCloud">Auto-Sync to Supabase &amp; Firebase</label>
+      <input type="checkbox" id="autoCloud" checked>
+    </div>
+    <div class="toggle-row">
+      <label for="limitMode">Roz 1 Video Discipline Mode (ElevenLabs)</label>
+      <input type="checkbox" id="limitMode">
+    </div>
+    <button type="button" class="sec" id="savePrefs" style="width:100%;margin-top:10px">Preferences Save Karo</button>
+    <div id="prefMsg" class="mute status" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="studio-card">
+    <h3>3. Storage &amp; Reset</h3>
+    <button type="button" class="danger" id="resetAll" style="width:100%">Reset All Settings &amp; Cache</button>
+  </div>
+</section>
+</main>
+
+<nav aria-label="Primary">
+  <a href="#home">Home</a>
+  <a href="#generate">Generate</a>
+  <a href="#preview">Preview</a>
+  <a href="#settings">Settings</a>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+const pages = ['home', 'generate', 'preview', 'settings'];
+
+const DEFAULT_TRENDS = [
+  { topic: 'UPI se paise bachane ki 3 smart tricks', tag: 'Finance' },
+  { topic: 'Free AI tools jo students ka time bachaye', tag: 'Tech & AI' },
+  { topic: 'Subah 15 minute me ghar par full body workout', tag: 'Health' },
+  { topic: '2027 me high-paying remote skills kaise seekhein', tag: 'Career' },
+  { topic: 'Mobile photography se DSLR jaisi Reel kaise banayein', tag: 'Creator' },
+  { topic: 'Procrastination khatam karne ka 2-minute rule', tag: 'Productivity' }
+];
+
+const MEME_PRESETS = {
+  stonks: { emoji: '📈', label: 'STONKS +100%', bg: '#0f2e24', border: '#2dd4bf' },
+  mindblown: { emoji: '🤯', label: 'MIND BLOWN!', bg: '#2e1040', border: '#b026ff' },
+  bruh: { emoji: '💀', label: 'NO WAY BRUH', bg: '#1e1b2e', border: '#f87171' },
+  alert: { emoji: '🚨', label: 'BREAKING FACT', bg: '#3b0a0a', border: '#ef4444' },
+  fire: { emoji: '🔥', label: 'AAG LAGA DI!', bg: '#3b1c0a', border: '#fbbf24' },
+  sach: { emoji: '💯', label: '100% SACH', bg: '#0a2540', border: '#1f8bff' }
+};
+
+const LUT_FILTERS = {
+  none: 'none',
+  cyber: 'contrast(1.22) saturate(1.45) hue-rotate(-10deg)',
+  teal: 'contrast(1.18) saturate(1.15) brightness(0.95)',
+  warm: 'sepia(0.28) saturate(1.35) brightness(1.04)',
+  bw: 'grayscale(1) contrast(1.35)',
+  vintage: 'sepia(0.45) contrast(0.92) brightness(0.95)'
+};
+
+const jget = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const jput = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const day = () => new Date().toDateString();
+const done = () => jget('cm-done', '') === day();
+const MONTH = 'Is mahine ka ElevenLabs Credit khatam — Free / Sarvam AI Voice use kar sakte ho!';
+
+let topic = 'Paise bachane ke tareeke';
+let scenes = ['Topic chuno aur Script banao', 'Kinetic Typography + VFX', 'Studio SFX + Trending Memes', 'Sarvam & Free AI Voice', 'Abhi Try Karo!'];
+let previewRaf = null;
+let previewStart = 0;
+let voice = null;
+let voiceUrl = '';
+let clip = null;
+let clipUrl = '';
+let bgEl = null;
+let bgUrl = '';
+let memeImg = null;
+let memeUrl = '';
+let busy = false;
+let cr = null;
+let saved = null;
+let making = false;
+let seen = day();
+
+const sparks = Array.from({ length: 24 }, (_, idx) => ({
+  x: (idx * 97) % 720,
+  y: (idx * 173) % 1280,
+  r: 2 + (idx % 4),
+  s: 25 + (idx % 5) * 14,
+  o: idx * 0.7
+}));
+
+function setStatus(id, text, cls = 'mute') {
+  const el = $(id);
+  el.textContent = text;
+  el.className = cls + ' status';
+}
+
+function renderTrends(list = DEFAULT_TRENDS) {
+  const box = $('trends');
+  box.textContent = '';
+  list.forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const span = document.createElement('span');
+    span.textContent = item.topic;
+    const small = document.createElement('small');
+    small.textContent = item.tag;
+    btn.append(span, small);
+    btn.onclick = () => {
+      $('topic').value = item.topic;
+      $('topic2').value = item.topic;
+      location.hash = 'generate';
+    };
+    box.append(btn);
+  });
+}
+
+$('refreshTrends').onclick = async () => {
+  $('refreshTrends').disabled = true;
+  $('trendSource').textContent = 'Live India trends fetch ho rahe hain...';
+  try {
+    const d = await (await api('trends')).json();
+    renderTrends(d.trends || DEFAULT_TRENDS);
+    $('trendSource').textContent = `Source: ${d.source || 'India Trends'}`;
+  } catch {
+    renderTrends(DEFAULT_TRENDS);
+    $('trendSource').textContent = 'Live fetch ke liye Settings me password daalo (curated list active hai).';
+  } finally {
+    $('refreshTrends').disabled = false;
+  }
+};
+
+document.querySelectorAll('[data-idea]').forEach(btn => {
+  btn.onclick = async () => {
+    const t = btn.getAttribute('data-idea');
+    $('ideaMsg').textContent = 'Free AI idea laa raha hai...';
+    try {
+      const d = await (await api('ideas?type=' + encodeURIComponent(t))).json();
+      $('topic').value = d.idea.slice(0, 80);
+      $('ideaMsg').textContent = `Loaded (${d.source}) — ab Auto-Pilot dabao!`;
+    } catch (e) {
+      $('ideaMsg').textContent = e.message;
+    }
+  };
+});
+
+function stopPreview() {
+  if (previewRaf) cancelAnimationFrame(previewRaf);
+  previewRaf = null;
+  $('state').textContent = 'Live Preview ke liye tap karo';
+}
+
+function startPreview() {
+  stopPreview();
+  previewStart = performance.now();
+  const estTotal = Math.max(8, scenes.length * 2.5);
+  $('state').textContent = 'Live Preview chal raha hai (rokne ke liye tap karo)';
+  const loop = now => {
+    const t = ((now - previewStart) / 1000) % estTotal;
+    frame(t, estTotal);
+    previewRaf = requestAnimationFrame(loop);
+  };
+  previewRaf = requestAnimationFrame(loop);
+}
+
+function togglePreview() {
+  if (previewRaf) stopPreview();
+  else startPreview();
+}
+
+function route() {
+  const p = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  stopPreview();
+  frame(0.5, Math.max(8, scenes.length * 2.5));
+  pages.forEach(x => $(x).classList.toggle('on', x === p));
+  document.querySelectorAll('nav a').forEach(a => {
+    const active = a.hash === '#' + p;
+    a.classList.toggle('on', active);
+    if (active) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  scrollTo(0, 0);
+}
+
+function goGenerate() {
+  const v = $('topic').value.trim();
+  if (!v) {
+    $('topic').placeholder = 'Pehle topic likho';
+    $('topic').focus();
+    return;
+  }
+  $('topic2').value = v;
+  location.hash = 'generate';
+}
+
+$('start').onclick = goGenerate;
+$('topic').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); goGenerate(); }
+});
+
+document.querySelectorAll('.chips button').forEach(b => {
+  b.onclick = () => { $('topic').value = b.textContent; $('topic').focus(); };
+});
+
+$('reel').onclick = togglePreview;
+$('reel').onkeydown = e => {
+  if (e.key === 'Enter') { e.preventDefault(); togglePreview(); }
+  if (e.key === ' ') e.preventDefault();
+};
+$('reel').onkeyup = e => {
+  if (e.key === ' ') togglePreview();
+};
+
+function revokeUrl(url) {
+  if (url) try { URL.revokeObjectURL(url); } catch {}
+}
+
+function showSaved() {
+  if (!saved || !done()) return;
+  revokeUrl(clipUrl);
+  clip = saved.blob;
+  clipUrl = URL.createObjectURL(clip);
+  $('vid').src = clipUrl;
+  $('vid').hidden = $('out').hidden = false;
+  updateShareButton();
+}
+
+function reset() {
+  voice = null;
+  revokeUrl(voiceUrl);
+  voiceUrl = '';
+  clip = null;
+  revokeUrl(clipUrl);
+  clipUrl = '';
+  $('vid').hidden = $('out').hidden = $('share').hidden = true;
+  showSaved();
+}
+
+function updateCounts() {
+  const text = $('script').value.trim();
+  const len = text.replace(/\n+/g, ' ').length;
+  const pace = Number($('voicePace').value) || 1.12;
+  const est = Math.max(0, Math.round(len / (13 * pace)));
+  $('charCount').textContent = `${len} / 600 characters`;
+  $('charCount').className = len > 600 ? 'err' : len > 500 ? 'warn' : 'mute';
+  $('estDur').textContent = `~${est} sec`;
+}
+
+$('script').addEventListener('input', updateCounts);
+$('voicePace').addEventListener('change', updateCounts);
+$('voiceVol').oninput = () => $('voiceVolLbl').textContent = $('voiceVol').value + '%';
+$('sfxVol').oninput = () => $('sfxVolLbl').textContent = $('sfxVol').value + '%';
+$('beatVol').oninput = () => $('beatVolLbl').textContent = $('beatVol').value + '%';
+
+function apply() {
+  stopPreview();
+  const l = $('script').value.split('\n').map(x => x.trim()).filter(Boolean);
+  if (!l.length) return setStatus('msg3', 'Script khali hai', 'warn');
+  scenes = l;
+  reset();
+  frame(0.5, Math.max(8, scenes.length * 2.5));
+  updateCounts();
+  setStatus('msg3', 'Script update ho gayi', 'ok');
+}
+$('apply').onclick = apply;
+
+async function copyText(txt, okMsg) {
+  try {
+    await navigator.clipboard.writeText(txt);
+    setStatus('msg', okMsg, 'ok');
+  } catch {
+    $('script').select();
+    document.execCommand('copy');
+    setStatus('msg', okMsg, 'ok');
+  }
+}
+
+$('copy').onclick = () => {
+  const txt = $('script').value.trim() || scenes.join('\n');
+  if (!txt) return setStatus('msg', 'Copy karne ke liye script khali hai', 'warn');
+  copyText(txt, 'Script copy ho gayi!');
+};
+
+$('copyMeta').onclick = () => {
+  const cleanTopic = topic || 'Viral Hindi Reel';
+  const elCredit = $('voiceEngine').value === 'elevenlabs' ? '\nVoice: elevenlabs.io' : '';
+  const meta = `${cleanTopic} 🔥\n\nSave & Share zaroor karo!${elCredit}\n\n#shorts #reels #hindi #viral #trending #aivideo #india`;
+  copyText(meta, 'Title + Viral Hashtags copy ho gaye!');
+};
+
+const player = new Audio();
+function hush() {
+  player.pause();
+  if (window.speechSynthesis) speechSynthesis.cancel();
+}
+$('hush').onclick = hush;
+$('say').onclick = () => {
+  hush();
+  if (voice && voiceUrl) {
+    player.currentTime = 0;
+    player.playbackRate = Number($('voicePace').value) || 1.12;
+    player.play().catch(() => setStatus('msg3', 'Audio play block hua, dobara tap karo', 'warn'));
+  } else {
+    setStatus('msg3', 'Pehle "9:16 Pro Video Banao" dabao, tab AI voice banegi', 'warn');
+  }
+};
+
+const current = () => $('script').value.split('\n').map(x => x.trim()).filter(Boolean).join('\n');
+
+function drawQueue() {
+  const q = jget('cm-q', []);
+  const box = $('queue');
+  box.textContent = q.length ? '' : 'Queue khali hai';
+  q.forEach((x, idx) => {
+    const row = document.createElement('div');
+    row.className = 'q-item';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'q-load';
+    b.textContent = x.topic + ' (kholo)';
+    b.onclick = () => load(x);
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'q-del';
+    del.setAttribute('aria-label', `${x.topic} queue se hatao`);
+    del.textContent = '×';
+    del.onclick = () => {
+      jput('cm-q', jget('cm-q', []).filter((_, j) => j !== idx));
+      drawQueue();
+    };
+    row.append(b, del);
+    box.append(row);
+  });
+}
+
+function load(x) {
+  topic = x.topic;
+  $('script').value = x.script;
+  apply();
+  location.hash = 'preview';
+}
+
+function enqueue() {
+  const script = current();
+  if (!script) return setStatus('msg', 'Queue me daalne ke liye script likho', 'warn');
+  const q = jget('cm-q', []);
+  if (!q.some(x => x.script === script)) {
+    q.push({ topic, script });
+    jput('cm-q', q);
+    drawQueue();
+    setStatus('msg', 'Kal ke liye Queue me add ho gaya!', 'ok');
+  } else {
+    setStatus('msg', 'Ye script pehle se Queue me hai', 'mute');
+  }
+}
+$('enqueueBtn').onclick = enqueue;
+
+/* ---------- Canvas VFX + LUT + Kinetic Typography + Meme Engine ---------- */
+function roundRect(c, x, y, w, h, r) {
+  c.beginPath();
+  if (typeof c.roundRect === 'function') {
+    c.roundRect(x, y, w, h, r);
+  } else {
+    const rr = Math.min(r, w / 2, h / 2);
+    c.moveTo(x + rr, y);
+    c.arcTo(x + w, y, x + w, y + h, rr);
+    c.arcTo(x + w, y + h, x, y + h, rr);
+    c.arcTo(x, y + h, x, y, rr);
+    c.arcTo(x, y, x + w, y, rr);
+    c.closePath();
+  }
+}
+
+function drawMemeCard(c, presetKey, sceneLocalT) {
+  if (memeImg) {
+    const pop = Math.min(1, sceneLocalT / 0.25);
+    const scale = 0.7 + 0.3 * Math.sin(pop * Math.PI * 0.5);
+    c.save();
+    c.translate(360, 235);
+    c.scale(scale, scale);
+    const maxW = 240, maxH = 190;
+    const ratio = Math.min(maxW / memeImg.naturalWidth, maxH / memeImg.naturalHeight);
+    const dw = memeImg.naturalWidth * ratio;
+    const dh = memeImg.naturalHeight * ratio;
+    c.shadowColor = '#000a';
+    c.shadowBlur = 20;
+    c.drawImage(memeImg, -dw / 2, -dh / 2, dw, dh);
+    c.restore();
+    return;
+  }
+
+  const p = MEME_PRESETS[presetKey];
+  if (!p) return;
+  const pop = Math.min(1, sceneLocalT / 0.22);
+  const scale = pop < 1 ? 0.6 + 0.48 * Math.sin(pop * Math.PI * 0.65) : 1;
+  c.save();
+  c.translate(360, 225);
+  c.scale(scale, scale);
+  c.rotate(Math.sin(sceneLocalT * 4) * 0.03);
+  c.fillStyle = p.bg;
+  c.strokeStyle = p.border;
+  c.lineWidth = 4;
+  c.shadowColor = p.border;
+  c.shadowBlur = 22;
+  roundRect(c, -175, -42, 350, 84, 22);
+  c.fill();
+  c.stroke();
+  c.shadowBlur = 0;
+  c.fillStyle = '#ffffff';
+  c.font = '700 32px Unbounded, Mukta, sans-serif';
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.fillText(`${p.emoji}  ${p.label}`, 0, 2);
+  c.restore();
+}
+
+function frame(t, dur) {
+  const c = $('cv').getContext('2d');
+  const safeDur = Math.max(dur, 0.2);
+  const sceneDur = safeDur / Math.max(1, scenes.length);
+  const activeIdx = Math.min(scenes.length - 1, Math.floor((t / safeDur) * scenes.length));
+  const sceneLocalT = t - activeIdx * sceneDur;
+  const sceneProg = Math.min(1, Math.max(0, sceneLocalT / sceneDur));
+
+  const vfx = $('vfxStyle').value;
+  const typo = $('typoStyle').value;
+  const lut = $('lutStyle').value;
+  const memeMode = $('memeStyle').value;
+  const badgeTxt = $('hookBadge').value;
+  const capY = Number($('capPos').value) || 660;
+  const capFontPx = Number($('capSize').value) || 54;
+
+  c.save();
+  c.fillStyle = '#09061a';
+  c.fillRect(0, 0, 720, 1280);
+
+  let zoom = 1;
+  let shakeX = 0, shakeY = 0;
+  if (vfx === 'dynamic' || vfx === 'smooth') zoom = 1 + 0.07 * sceneProg;
+  if ((vfx === 'dynamic' || vfx === 'glitch') && sceneLocalT < 0.22) {
+    const damp = 1 - sceneLocalT / 0.22;
+    shakeX = Math.sin(t * 70) * 14 * damp;
+    shakeY = Math.cos(t * 60) * 10 * damp;
+    if (vfx === 'glitch') zoom = 1.08 - 0.08 * (sceneLocalT / 0.22);
+  }
+
+  c.translate(360 + shakeX, 640 + shakeY);
+  c.scale(zoom, zoom);
+  c.translate(-360, -640);
+
+  if ('filter' in c) c.filter = LUT_FILTERS[lut] || 'none';
+
+  if (!bgEl) {
+    [['#b026ff', 200, 320, 0], ['#1f8bff', 520, 940, 3], ['#ff2e93', 380, 640, 5]].forEach(([col, x, y, o]) => {
+      const g = c.createRadialGradient(
+        x + Math.sin(t * 1.1 + o) * 160,
+        y + Math.cos(t * 0.7 + o) * 160,
+        0, x, y, 640
+      );
+      g.addColorStop(0, col);
+      g.addColorStop(1, 'transparent');
+      c.fillStyle = g;
+      c.fillRect(-60, -60, 840, 1400);
+    });
+  } else {
+    const w = bgEl.videoWidth || bgEl.naturalWidth || 720;
+    const h = bgEl.videoHeight || bgEl.naturalHeight || 1280;
+    const k = Math.max(720 / w, 1280 / h);
+    c.drawImage(bgEl, (720 - w * k) / 2, (1280 - h * k) / 2, w * k, h * k);
+    c.fillStyle = 'rgba(9, 6, 26, 0.45)';
+    c.fillRect(-60, -60, 840, 1400);
+  }
+
+  if ('filter' in c) c.filter = 'none';
+
+  if (vfx === 'dynamic' || vfx === 'smooth') {
+    sparks.forEach(sp => {
+      const py = (sp.y - t * sp.s) % 1280;
+      const yPos = py < 0 ? py + 1280 : py;
+      const px = sp.x + Math.sin(t * 2 + sp.o) * 18;
+      c.fillStyle = sp.r > 4 ? 'rgba(176, 38, 255, 0.45)' : 'rgba(255, 255, 255, 0.35)';
+      c.beginPath();
+      c.arc(px, yPos, sp.r, 0, Math.PI * 2);
+      c.fill();
+    });
+  }
+  c.restore();
+
+  if (vfx !== 'clean') {
+    const vig = c.createRadialGradient(360, 640, 260, 360, 640, 780);
+    vig.addColorStop(0, 'transparent');
+    vig.addColorStop(1, 'rgba(0,0,0,0.62)');
+    c.fillStyle = vig;
+    c.fillRect(0, 0, 720, 1280);
+  }
+
+  if ((vfx === 'dynamic' || vfx === 'glitch') && sceneLocalT < 0.12 && activeIdx > 0) {
+    c.fillStyle = `rgba(255,255,255,${0.32 * (1 - sceneLocalT / 0.12)})`;
+    c.fillRect(0, 0, 720, 1280);
+  }
+  if (vfx === 'glitch' && sceneLocalT < 0.18) {
+    c.fillStyle = 'rgba(0, 255, 255, 0.25)';
+    c.fillRect(0, 420 + Math.sin(t * 90) * 180, 720, 18);
+    c.fillStyle = 'rgba(255, 0, 128, 0.25)';
+    c.fillRect(0, 760 + Math.cos(t * 80) * 160, 720, 14);
+  }
+
+  const barGap = 10;
+  const barW = (720 - 48 - barGap * (scenes.length - 1)) / Math.max(1, scenes.length);
+  for (let s = 0; s < scenes.length; s++) {
+    c.fillStyle = s <= activeIdx ? '#ffffff' : '#ffffff44';
+    c.fillRect(24 + s * (barW + barGap), 28, barW, 6);
+  }
+
+  if (badgeTxt) {
+    c.save();
+    c.fillStyle = 'rgba(20, 15, 46, 0.85)';
+    c.strokeStyle = '#ffe600';
+    c.lineWidth = 3;
+    roundRect(c, 180, 62, 360, 48, 24);
+    c.fill();
+    c.stroke();
+    c.fillStyle = '#ffe600';
+    c.font = '700 24px Unbounded, Mukta, sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(badgeTxt, 360, 87);
+    c.restore();
+  }
+
+  if (memeMode !== 'none' || memeImg) {
+    let key = memeMode;
+    if (memeMode === 'auto') {
+      if (activeIdx === 0) key = 'mindblown';
+      else if (activeIdx === 2) key = 'fire';
+      else if (activeIdx === scenes.length - 1) key = 'sach';
+      else key = '';
+    }
+    if (key || memeImg) drawMemeCard(c, key, sceneLocalT);
+  }
+
+  const words = (scenes[activeIdx] || '').split(/\s+/).filter(Boolean);
+  const activeWordIdx = Math.min(words.length - 1, Math.floor(sceneProg * words.length));
+
+  c.save();
+  c.font = typo === 'cinematic'
+    ? `700 ${Math.max(36, capFontPx - 6)}px Poppins, Mukta, sans-serif`
+    : `800 ${capFontPx}px Mukta, Unbounded, sans-serif`;
+  c.textBaseline = 'middle';
+
+  const lines = [[]];
+  words.forEach((w, idx) => {
+    const curLine = lines[lines.length - 1];
+    const testStr = [...curLine.map(x => x.w), w].join(' ');
+    if (c.measureText(testStr).width > 610 && curLine.length) lines.push([{ w, idx }]);
+    else curLine.push({ w, idx });
+  });
+
+  const lineH = Math.round(capFontPx * 1.48);
+  const startY = capY - ((lines.length - 1) * lineH) / 2;
+
+  if (typo === 'cinematic') {
+    const boxH = lines.length * lineH + 44;
+    c.fillStyle = 'rgba(10, 8, 24, 0.72)';
+    c.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+    c.lineWidth = 2;
+    roundRect(c, 36, startY - lineH / 2 - 22, 648, boxH, 26);
+    c.fill();
+    c.stroke();
+  }
+
+  lines.forEach((line, lIdx) => {
+    const y = startY + lIdx * lineH;
+    const widths = line.map(item => c.measureText(item.w).width);
+    const spaceW = c.measureText(' ').width + 4;
+    const totalW = widths.reduce((a, b) => a + b, 0) + spaceW * Math.max(0, line.length - 1);
+    let x = 360 - totalW / 2;
+
+    line.forEach((item, wIdx) => {
+      const ww = widths[wIdx];
+      const isActive = item.idx === activeWordIdx;
+      const cx = x + ww / 2;
+
+      c.save();
+      c.translate(cx, y);
+      if (isActive && typo !== 'cinematic') c.scale(1.12, 1.12);
+
+      if (typo === 'pill' && isActive) {
+        c.fillStyle = '#b026ff';
+        roundRect(c, -ww / 2 - 12, -lineH * 0.42, ww + 24, lineH * 0.84, 16);
+        c.fill();
+      }
+
+      if (typo === 'neon') {
+        c.shadowColor = isActive ? '#00f5ff' : '#b026ff';
+        c.shadowBlur = isActive ? 26 : 12;
+      } else {
+        c.shadowColor = 'rgba(0,0,0,0.9)';
+        c.shadowBlur = 14;
+      }
+
+      c.textAlign = 'center';
+      if (typo === 'viral' || typo === 'pill') {
+        c.lineJoin = 'round';
+        c.strokeStyle = '#000000';
+        c.lineWidth = 10;
+        c.strokeText(item.w, 0, 0);
+      }
+
+      c.fillStyle = isActive
+        ? (typo === 'viral' ? '#ffe600' : typo === 'neon' ? '#00f5ff' : '#ffffff')
+        : (item.idx < activeWordIdx ? '#ffffff' : 'rgba(255,255,255,0.78)');
+      c.fillText(item.w, 0, 0);
+      c.restore();
+
+      x += ww + spaceW;
+    });
+  });
+  c.restore();
+
+  const handle = jget('cm-handle', '').trim();
+  if (handle) {
+    c.save();
+    c.fillStyle = 'rgba(255,255,255,0.75)';
+    c.font = '600 24px Poppins, Mukta, sans-serif';
+    c.textAlign = 'center';
+    c.shadowColor = '#000';
+    c.shadowBlur = 8;
+    c.fillText(handle, 360, 1218);
+    c.restore();
+  }
+
+  const grad = c.createLinearGradient(0, 0, 720, 0);
+  grad.addColorStop(0, '#b026ff');
+  grad.addColorStop(1, '#1f8bff');
+  c.fillStyle = grad;
+  c.fillRect(0, 1266, 720 * Math.min(1, t / safeDur), 14);
+}
+
+/* ---------- Procedural Studio SFX + BG Beat ---------- */
+function scheduleSFX(ac, dest, dur, sceneCount, vol) {
+  if (vol <= 0) return;
+  const sfxMaster = ac.createGain();
+  sfxMaster.gain.value = vol;
+  sfxMaster.connect(dest);
+
+  const noiseLen = ac.sampleRate * 0.4;
+  const noiseBuf = ac.createBuffer(1, noiseLen, ac.sampleRate);
+  const data = noiseBuf.getChannelData(0);
+  for (let k = 0; k < noiseLen; k++) data[k] = Math.random() * 2 - 1;
+
+  const boom = ac.createOscillator();
+  const boomG = ac.createGain();
+  boom.type = 'sine';
+  boom.frequency.setValueAtTime(115, 0.02);
+  boom.frequency.exponentialRampToValueAtTime(36, 0.65);
+  boomG.gain.setValueAtTime(0.65, 0.02);
+  boomG.gain.exponentialRampToValueAtTime(0.001, 0.7);
+  boom.connect(boomG);
+  boomG.connect(sfxMaster);
+  boom.start(0.02);
+  boom.stop(0.72);
+
+  const sceneDur = dur / Math.max(1, sceneCount);
+  for (let s = 1; s < sceneCount; s++) {
+    const t = s * sceneDur;
+    const src = ac.createBufferSource();
+    src.buffer = noiseBuf;
+    const filt = ac.createBiquadFilter();
+    filt.type = 'bandpass';
+    filt.frequency.setValueAtTime(300, t);
+    filt.frequency.exponentialRampToValueAtTime(2200, t + 0.16);
+    filt.frequency.exponentialRampToValueAtTime(400, t + 0.34);
+    const wg = ac.createGain();
+    wg.gain.setValueAtTime(0.001, t);
+    wg.gain.linearRampToValueAtTime(0.38, t + 0.12);
+    wg.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+    src.connect(filt);
+    filt.connect(wg);
+    wg.connect(sfxMaster);
+    src.start(t);
+    src.stop(t + 0.38);
+
+    if (s === sceneCount - 1) {
+      const ding = ac.createOscillator();
+      const dg = ac.createGain();
+      ding.type = 'triangle';
+      ding.frequency.setValueAtTime(880, t + 0.05);
+      ding.frequency.exponentialRampToValueAtTime(1320, t + 0.18);
+      dg.gain.setValueAtTime(0.28, t + 0.05);
+      dg.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+      ding.connect(dg);
+      dg.connect(sfxMaster);
+      ding.start(t + 0.05);
+      ding.stop(t + 0.42);
+    }
+  }
+}
+
+function scheduleBeat(ac, dest, dur, vol) {
+  if (vol <= 0) return;
+  const beatMaster = ac.createGain();
+  beatMaster.gain.value = vol;
+  beatMaster.connect(dest);
+
+  const step = 0.375;
+  for (let t = 0; t < dur - 0.1; t += step) {
+    const idx = Math.round(t / step);
+    if (idx % 2 === 0) {
+      const k = ac.createOscillator();
+      const kg = ac.createGain();
+      k.frequency.setValueAtTime(100, t);
+      k.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+      kg.gain.setValueAtTime(0.7, t);
+      kg.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      k.connect(kg);
+      kg.connect(beatMaster);
+      k.start(t);
+      k.stop(t + 0.17);
+    }
+    const h = ac.createOscillator();
+    const hg = ac.createGain();
+    h.type = 'square';
+    h.frequency.setValueAtTime(idx % 2 === 1 ? 6500 : 4200, t);
+    hg.gain.setValueAtTime(0.08, t);
+    hg.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+    h.connect(hg);
+    hg.connect(beatMaster);
+    h.start(t);
+    h.stop(t + 0.04);
+  }
+}
+
+function loadCorsImage(url, timeoutMs = 12000) {
+  return new Promise((ok, no) => {
+    const timer = setTimeout(() => no(new Error('Image timeout')), timeoutMs);
+    const m = new Image();
+    m.crossOrigin = 'anonymous';
+    m.onload = () => { clearTimeout(timer); ok(m); };
+    m.onerror = () => { clearTimeout(timer); no(new Error('Image load fail')); };
+    m.src = url;
+  });
+}
+
+async function loadRemoteBg(mode) {
+  const btn = mode === 'ai' ? $('genAiBg') : $('genStockBg');
+  btn.disabled = true;
+  setStatus('msg3', mode === 'ai' ? 'Free AI background ban raha hai...' : 'Free stock photo search ho rahi hai...', 'mute');
+  try {
+    const q = topic || $('topic2').value.trim() || 'neon aesthetic';
+    const d = await (await api(`media?q=${encodeURIComponent(q)}&mode=${mode}`)).json();
+    const url = d.items?.[0]?.url;
+    if (!url) throw new Error('Image nahi mili');
+    bgEl = await loadCorsImage(url);
+    revokeUrl(bgUrl);
+    bgUrl = '';
+    $('bgClearRow').hidden = false;
+    frame(0.5, 10);
+    setStatus('msg3', `${d.items[0].source} background lag gaya!`, 'ok');
+  } catch (e) {
+    setStatus('msg3', 'Background load nahi hua: ' + e.message, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+$('genAiBg').onclick = () => loadRemoteBg('ai');
+$('genStockBg').onclick = () => loadRemoteBg('stock');
+
+/* ---------- Voice Fetch with Auto-Fallback ---------- */
+async function fetchVoiceBlob(joined) {
+  const engine = $('voiceEngine').value;
+  if (engine === 'sarvam') {
+    try {
+      setStatus('msg3', 'Sarvam AI (Bulbul v2) voice ban rahi hai...', 'mute');
+      const r = await api('sarvam-voice', {
+        text: joined,
+        speaker: $('sarvamSpeaker').value,
+        lang: $('sarvamLang').value
+      });
+      return await r.blob();
+    } catch (e) {
+      setStatus('msg3', `Sarvam fallback -> Free AI Voice (${e.message})`, 'warn');
+    }
+  } else if (engine === 'elevenlabs') {
+    await refresh();
+    if (cr && joined.length <= cr.remaining) {
+      setStatus('msg3', 'ElevenLabs Pro voice ban rahi hai...', 'mute');
+      const r = await api('voice', { text: joined, voiceId: $('voiceSel').value || undefined });
+      return await r.blob();
+    }
+  }
+  setStatus('msg3', 'Free AI Voice ban rahi hai...', 'mute');
+  const r = await api('free-voice', { text: joined, lang: $('voiceLang').value || 'hi' });
+  return await r.blob();
+}
+
+/* ---------- Video Build Pipeline ---------- */
+async function buildVideo(autoMode = false) {
+  if (busy) return false;
+  const cv = $('cv');
+  if (!window.MediaRecorder || !cv.captureStream) {
+    setStatus('msg3', 'Is browser me video nahi ban sakta. Chrome try karo.', 'err');
+    return false;
+  }
+  const text = current();
+  if (!text) { setStatus('msg3', 'Pehle script likho ya generate karo', 'warn'); return false; }
+  if (text.replace(/\n+/g, ' ').length > 600) {
+    setStatus('msg3', 'Script 600 characters se kam rakho', 'err');
+    return false;
+  }
+
+  busy = true;
+  $('make').disabled = true;
+  hush();
+  stopPreview();
+
+  let ac, src, tick, wakeLock = null;
+  if (text !== scenes.join('\n')) apply();
+  clip = null;
+  revokeUrl(clipUrl);
+  clipUrl = '';
+  $('vid').hidden = $('out').hidden = true;
+
+  const AC = window.AudioContext || window.webkitAudioContext;
+  ac = new AC();
+  try {
+    const resumeP = ac.resume();
+    await document.fonts.ready;
+    await resumeP;
+    if ('wakeLock' in navigator) {
+      wakeLock = await navigator.wakeLock.request('screen').catch(() => null);
+    }
+
+    if (!voice) {
+      voice = await fetchVoiceBlob(scenes.join(' '));
+      revokeUrl(voiceUrl);
+      voiceUrl = URL.createObjectURL(voice);
+      player.src = voiceUrl;
+      if ($('voiceEngine').value === 'elevenlabs') await refresh();
+    }
+
+    const stream = cv.captureStream(30);
+    const buf = await ac.decodeAudioData(await voice.arrayBuffer());
+    const pace = Number($('voicePace').value) || 1.12;
+    const dur = buf.duration / pace;
+
+    const dest = ac.createMediaStreamDestination();
+    const vGain = ac.createGain();
+    vGain.gain.value = (Number($('voiceVol').value) || 100) / 100;
+    src = ac.createBufferSource();
+    src.buffer = buf;
+    src.playbackRate.value = pace;
+    src.connect(vGain);
+    vGain.connect(dest);
+
+    scheduleSFX(ac, dest, dur, scenes.length, (Number($('sfxVol').value) || 0) / 100);
+    scheduleBeat(ac, dest, dur, (Number($('beatVol').value) || 0) / 100);
+
+    dest.stream.getAudioTracks().forEach(a => stream.addTrack(a));
+
+    const mime = [
+      'video/webm;codecs=vp9,opus',
+      'video/webm;codecs=vp8,opus',
+      'video/webm',
+      'video/mp4'
+    ].find(x => MediaRecorder.isTypeSupported(x)) || '';
+
+    const bps = Number($('vidQuality').value) || 2500000;
+    const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: bps } : { videoBitsPerSecond: bps });
+    const parts = [];
+    rec.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+    const recDone = new Promise(ok => rec.onstop = ok);
+
+    frame(0, dur);
+    rec.start(250);
+    src.start();
+    const t0 = performance.now();
+
+    await new Promise(ok => {
+      tick = setInterval(() => {
+        const t = (performance.now() - t0) / 1000;
+        frame(t, dur);
+        setStatus('msg3', 'Pro Reel render ho rahi hai: ' + Math.min(100, Math.round((t / dur) * 100)) + '%', 'mute');
+        if (t >= dur) ok();
+      }, 33);
+    });
+
+    rec.stop();
+    await recDone;
+    clip = new Blob(parts, { type: rec.mimeType || mime || 'video/webm' });
+    revokeUrl(clipUrl);
+    clipUrl = URL.createObjectURL(clip);
+    $('vid').src = clipUrl;
+    $('vid').hidden = $('out').hidden = false;
+    updateShareButton();
+    setStatus('msg3', 'Pro Reel taiyaar hai!', 'ok');
+
+    if (autoMode && jget('cm-autodl', true)) $('dl').click();
+    if (jget('cm-autocloud', true)) autoSyncCloud();
+    return true;
+  } catch (e) {
+    setStatus('msg3', 'Video nahi ban paya: ' + e.message, 'err');
+    return false;
+  } finally {
+    clearInterval(tick);
+    if (wakeLock) wakeLock.release().catch(() => {});
+    if (ac) ac.close().catch(() => {});
+    busy = false;
+    $('make').disabled = false;
+  }
+}
+
+/* ---------- 1-Click Zero-Manual Auto-Pilot ---------- */
+$('autopilotBtn').onclick = async () => {
+  if (busy || making) return;
+  $('autopilotBtn').disabled = true;
+  setStatus('autoMsg', 'Auto-Pilot chalu: Trending topic + AI script + AI background + Voice taiyaar ho raha hai...', 'mute');
+  try {
+    const customTopic = $('topic').value.trim();
+    const d = await (await api('autopilot', { topic: customTopic })).json();
+    topic = d.topic;
+    $('topic2').value = d.topic;
+    $('script').value = d.lines.join('\n');
+
+    // Auto-pick best available voice
+    if (d.recommendedVoice && $('voiceEngine').value === 'free' && d.hasSarvam) {
+      $('voiceEngine').value = 'sarvam';
+      syncEngineUI();
+    }
+
+    setStatus('autoMsg', `Topic (${d.trendSource}) + Script (${d.scriptEngine}) ready! AI background load ho raha hai...`, 'mute');
+    try {
+      bgEl = await loadCorsImage(d.bgUrl, 10000);
+      $('bgClearRow').hidden = false;
+    } catch {
+      bgEl = null; // Fallback cleanly to animated neon gradient
+    }
+
+    location.hash = 'preview';
+    apply();
+    setStatus('autoMsg', '', 'mute');
+    await buildVideo(true);
+  } catch (e) {
+    setStatus('autoMsg', 'Auto-Pilot ruk gaya: ' + e.message, 'err');
+  } finally {
+    $('autopilotBtn').disabled = false;
+  }
+};
+
+/* ---------- Cloud Sync (Supabase & Firebase) ---------- */
+async function syncTo(provider) {
+  const script = current();
+  if (!topic || !script) return setStatus('cloudMsg', 'Pehle script banao', 'warn');
+  setStatus('cloudMsg', `${provider} par save ho raha hai...`, 'mute');
+  try {
+    await api(provider, {
+      topic,
+      script,
+      voiceEngine: $('voiceEngine').value,
+      typoStyle: $('typoStyle').value,
+      vfxStyle: $('vfxStyle').value
+    });
+    setStatus('cloudMsg', `${provider} par Reel sync ho gayi!`, 'ok');
+  } catch (e) {
+    setStatus('cloudMsg', e.message, 'err');
+  }
+}
+
+async function autoSyncCloud() {
+  const script = current();
+  if (!topic || !script) return;
+  const payload = { topic, script, voiceEngine: $('voiceEngine').value, typoStyle: $('typoStyle').value, vfxStyle: $('vfxStyle').value };
+  await Promise.allSettled([api('supabase', payload), api('firebase', payload)]);
+}
+
+async function loadCloud(provider) {
+  setStatus('cloudMsg', `${provider} se history load ho rahi hai...`, 'mute');
+  const list = $('cloudList');
+  list.textContent = '';
+  try {
+    const d = await (await api(provider)).json();
+    const items = d.items || [];
+    if (!items.length) return setStatus('cloudMsg', `${provider} par abhi koi Reel saved nahi hai`, 'mute');
+    items.forEach(item => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      const s = document.createElement('span');
+      s.textContent = item.topic;
+      const sm = document.createElement('small');
+      sm.textContent = item.voice_engine || item.voiceEngine || provider;
+      b.append(s, sm);
+      b.onclick = () => load({ topic: item.topic, script: item.script });
+      list.append(b);
+    });
+    setStatus('cloudMsg', `${items.length} Reels ${provider} se load ho gayi!`, 'ok');
+  } catch (e) {
+    setStatus('cloudMsg', e.message, 'err');
+  }
+}
+
+$('syncSupa').onclick = () => syncTo('supabase');
+$('syncFire').onclick = () => syncTo('firebase');
+$('loadSupa').onclick = () => loadCloud('supabase');
+$('loadFire').onclick = () => loadCloud('firebase');
+
+const fileExt = () => (clip?.type || '').includes('mp4') ? 'mp4' : 'webm';
+const fileName = () => 'clipmachine-pro.' + fileExt();
+
+function updateShareButton() {
+  if (!clip || !navigator.canShare) { $('webShare').hidden = true; return; }
+  try {
+    const f = new File([clip], fileName(), { type: clip.type });
+    $('webShare').hidden = !navigator.canShare({ files: [f] });
+  } catch { $('webShare').hidden = true; }
+}
+
+$('dl').onclick = () => {
+  if (!clip || !clipUrl) return;
+  const a = document.createElement('a');
+  a.href = clipUrl;
+  a.download = fileName();
+  a.click();
+  $('share').hidden = false;
+  setStatus('msg3', 'Download shuru ho gaya!', 'ok');
+};
+
+$('webShare').onclick = async () => {
+  if (!clip) return;
+  try {
+    const f = new File([clip], fileName(), { type: clip.type });
+    await navigator.share({ title: topic, text: 'ClipMachine Pro se banaya gaya Reel', files: [f] });
+    $('share').hidden = false;
+  } catch (e) {
+    if (e.name !== 'AbortError') setStatus('msg3', 'Share nahi hua: ' + e.message, 'warn');
+  }
+};
+
+async function api(path, body) {
+  const apiBase = jget('cm-api-base', '').replace(/\/+$/, '');
+  const r = await fetch((apiBase ? apiBase + '/api/' : '/api/') + path, {
+    method: body ? 'POST' : 'GET',
+    headers: { 'content-type': 'application/json', 'x-app-password': jget('cm-pw', '') },
+    body: body && JSON.stringify(body)
+  });
+  if (!r.ok) {
+    const err = await r.json().catch(() => ({}));
+    throw new Error(err.error || 'Server error ' + r.status);
+  }
+  return r;
+}
+
+function syncEngineUI() {
+  const eng = $('voiceEngine').value;
+  $('elVoiceWrap').hidden = eng !== 'elevenlabs';
+  $('sarvamWrap').hidden = eng !== 'sarvam';
+  $('freeLangWrap').hidden = eng !== 'free';
+  jput('cm-engine', eng);
+  voice = null;
+  revokeUrl(voiceUrl);
+  voiceUrl = '';
+  if (eng === 'free') {
+    $('badge').textContent = 'Free AI Voice';
+    $('credit').textContent = 'Free AI Voice active hai (unlimited)';
+  } else if (eng === 'sarvam') {
+    $('badge').textContent = 'Sarvam AI';
+    $('credit').textContent = 'Sarvam AI Bulbul v2 (Realistic Indian Voice)';
+  } else {
+    refresh();
+  }
+}
+
+$('voiceEngine').onchange = syncEngineUI;
+$('voiceEngine').value = jget('cm-engine', 'free');
+syncEngineUI();
+
+async function loadVoices() {
+  try {
+    const d = await (await api('voices')).json();
+    const sel = $('voiceSel');
+    const savedId = jget('cm-voice', '') || d.defaultId || '';
+    sel.textContent = '';
+    const def = document.createElement('option');
+    def.value = '';
+    def.textContent = 'Default Voice';
+    sel.append(def);
+    (d.voices || []).forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v.id;
+      opt.textContent = `${v.name}${v.accent ? ' (' + v.accent + ')' : ''}`;
+      sel.append(opt);
+    });
+    if (savedId) sel.value = savedId;
+  } catch {}
+}
+
+$('voiceSel').onchange = () => {
+  jput('cm-voice', $('voiceSel').value);
+  voice = null;
+  revokeUrl(voiceUrl);
+  voiceUrl = '';
+};
+
+async function refresh() {
+  const eng = $('voiceEngine').value;
+  if (eng === 'free') {
+    $('badge').textContent = 'Free AI Voice';
+    $('credit').textContent = 'Free AI Voice active hai (unlimited)';
+    return true;
+  }
+  if (eng === 'sarvam') {
+    $('badge').textContent = 'Sarvam AI';
+    $('credit').textContent = 'Sarvam AI Bulbul v2 active hai';
+    return true;
+  }
+  try {
+    cr = await (await api('credit')).json();
+    const low = cr.remaining < 100;
+    $('badge').textContent = low ? 'Credit khatam' : done() ? 'Ban gaya' : '1 video baki';
+    $('credit').textContent = low ? MONTH : `${cr.remaining} characters bache hain (${cr.days} din me naya credit)`;
+    return true;
+  } catch (e) {
+    cr = null;
+    $('badge').textContent = 'Credit ?';
+    $('credit').textContent = e.message;
+    return false;
+  }
+}
+
+$('run').onclick = async () => {
+  const v = $('topic2').value.trim();
+  if (!v) return $('topic2').focus();
+  if (busy) return;
+  $('run').disabled = true;
+  setStatus('msg1', 'AI script likh raha hai...', 'mute');
+  try {
+    const d = await (await api('script', { topic: v, tone: $('tone').value, writer: $('writerEngine').value })).json();
+    topic = v;
+    $('script').value = d.lines.join('\n');
+    apply();
+    setStatus('msg1', `Script ready (${d.engine || 'AI'})!`, 'ok');
+    location.hash = 'preview';
+  } catch (e) {
+    setStatus('msg1', e.message, 'err');
+  } finally {
+    $('run').disabled = false;
+  }
+};
+
+$('bg').onchange = e => {
+  const f = e.target.files[0];
+  bgEl = null;
+  revokeUrl(bgUrl);
+  bgUrl = '';
+  $('bgClearRow').hidden = true;
+  reset();
+  if (!f) return;
+  bgUrl = URL.createObjectURL(f);
+  if (f.type.startsWith('video')) {
+    const v = document.createElement('video');
+    v.muted = v.loop = v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    v.onloadeddata = () => { bgEl = v; v.play().catch(() => {}); $('bgClearRow').hidden = false; frame(0.5, 10); };
+    v.onerror = () => setStatus('msg3', 'Video background load nahi hua', 'err');
+    v.src = bgUrl;
+  } else {
+    const m = new Image();
+    m.onload = () => { bgEl = m; $('bgClearRow').hidden = false; frame(0.5, 10); };
+    m.onerror = () => setStatus('msg3', 'Photo load nahi hui', 'err');
+    m.src = bgUrl;
+  }
+};
+
+$('clearBg').onclick = () => {
+  bgEl = null;
+  revokeUrl(bgUrl);
+  bgUrl = '';
+  $('bg').value = '';
+  $('bgClearRow').hidden = true;
+  frame(0.5, 10);
+};
+
+$('memeFile').onchange = e => {
+  const f = e.target.files[0];
+  memeImg = null;
+  revokeUrl(memeUrl);
+  memeUrl = '';
+  $('memeClearRow').hidden = true;
+  if (!f) return;
+  memeUrl = URL.createObjectURL(f);
+  const m = new Image();
+  m.onload = () => { memeImg = m; $('memeClearRow').hidden = false; frame(0.5, 10); };
+  m.src = memeUrl;
+};
+
+$('clearMeme').onclick = () => {
+  memeImg = null;
+  revokeUrl(memeUrl);
+  memeUrl = '';
+  $('memeFile').value = '';
+  $('memeClearRow').hidden = true;
+  frame(0.5, 10);
+};
+
+['typoStyle', 'vfxStyle', 'lutStyle', 'memeStyle', 'capPos', 'capSize', 'hookBadge'].forEach(id => {
+  $(id).addEventListener('change', () => {
+    if (!previewRaf) frame(0.5, Math.max(8, scenes.length * 2.5));
+  });
+});
+
+$('togglePw').onclick = () => {
+  const pw = $('pw');
+  const showPw = pw.type === 'password';
+  pw.type = showPw ? 'text' : 'password';
+  $('togglePw').textContent = showPw ? 'Hide' : 'Show';
+  $('togglePw').setAttribute('aria-pressed', String(showPw));
+};
+
+$('save').onclick = async () => {
+  const apiInput = $('apiBase').value.trim();
+  let apiBase = '';
+  if (apiInput) {
+    try {
+      const url = new URL(apiInput);
+      if (url.protocol !== 'https:' || url.pathname !== '/' || url.search || url.hash || url.username || url.password) {
+        throw new Error();
+      }
+      apiBase = url.origin;
+    } catch {
+      setStatus('msg2', 'Backend URL valid HTTPS address hona chahiye.', 'err');
+      return;
+    }
+  }
+  jput('cm-api-base', apiBase);
+  jput('cm-pw', $('pw').value);
+  setStatus('msg2', 'Connection check ho raha hai...', 'mute');
+  try {
+    await api('trends');
+    await refresh();
+    if ($('voiceEngine').value === 'elevenlabs') loadVoices();
+    setStatus('msg2', 'Password save aur server connect ho gaya!', 'ok');
+  } catch (e) {
+    setStatus('msg2', 'Connect nahi hua: ' + e.message, 'err');
+  }
+};
+
+$('savePrefs').onclick = () => {
+  jput('cm-handle', $('handleInp').value.trim());
+  jput('cm-autodl', $('autoDl').checked);
+  jput('cm-autocloud', $('autoCloud').checked);
+  jput('cm-limit', $('limitMode').checked);
+  if (!previewRaf) frame(0.5, Math.max(8, scenes.length * 2.5));
+  setStatus('prefMsg', 'Automation & Studio preferences save ho gayi!', 'ok');
+};
+
+$('resetAll').onclick = () => {
+  localStorage.clear();
+  $('pw').value = '';
+  $('handleInp').value = '';
+  $('autoDl').checked = true;
+  $('autoCloud').checked = true;
+  $('limitMode').checked = false;
+  setStatus('prefMsg', 'Saari settings aur cache reset ho gayi!', 'warn');
+  refresh();
+};
+
+$('pw').value = jget('cm-pw', '');
+$('apiBase').value = jget('cm-api-base', '');
+$('handleInp').value = jget('cm-handle', '');
+$('autoDl').checked = jget('cm-autodl', true);
+$('autoCloud').checked = jget('cm-autocloud', true);
+$('limitMode').checked = jget('cm-limit', false);
+$('script').value = scenes.join('\n');
+
+/* Roz 1 video (optional discipline mode) */
+function wait() {
+  const n = new Date();
+  const m = Math.ceil((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 60000);
+  return Math.floor(m / 60) + ' Ghante ' + (m % 60) + ' Minute';
+}
+
+const db = () => new Promise((ok, no) => {
+  const r = indexedDB.open('clipmachine', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('f');
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => no(r.error);
+});
+
+async function idb(k, v) {
+  try {
+    const d = await db();
+    return await new Promise((ok, no) => {
+      const t = d.transaction('f', v ? 'readwrite' : 'readonly');
+      const r = v ? t.objectStore('f').put(v, k) : t.objectStore('f').get(k);
+      t.oncomplete = () => ok(r.result);
+      t.onerror = () => no(t.error);
+    });
+  } catch {}
+}
+
+function tick() {
+  const strict = jget('cm-limit', false);
+  const d = strict && done();
+  $('today').textContent = strict ? ('Aaj ka 1 Video — ' + (d ? 'Ban gaya' : 'Baki hai')) : 'Unlimited AI Reel Studio';
+  $('count').textContent = d ? 'Agla Video banne me ' + wait() + ' bache hain' : 'Video abhi ban sakta hai';
+  if (seen !== day()) {
+    seen = day();
+    saved = null;
+    reset();
+    nextDay();
+  }
+}
+
+$('make').onclick = async () => {
+  if (making) return;
+  const strict = jget('cm-limit', false);
+  if (strict && done()) {
+    if (!saved || saved.script !== current()) enqueue();
+    setStatus('msg3', 'Aaj ka Video ban gaya! Agla Kal banega — ' + wait() + ' baad', 'warn');
+    return;
+  }
+  making = true;
+  const script = current();
+  try {
+    const ok = await buildVideo(false);
+    if (ok && clip) {
+      jput('cm-done', day());
+      saved = { blob: clip, script, day: day() };
+      await idb('video', saved);
+      jput('cm-q', jget('cm-q', []).filter(x => x.script !== script));
+      drawQueue();
+      tick();
+    }
+  } finally {
+    making = false;
+  }
+};
+
+async function nextDay() {
+  await refresh();
+  if (jget('cm-pw', '') && $('voiceEngine').value === 'elevenlabs') loadVoices();
+  const x = jget('cm-q', [])[0];
+  if (!x || done()) return;
+  load(x);
+}
+
+onhashchange = route;
+renderTrends();
+route();
+drawQueue();
+updateCounts();
+tick();
+setInterval(tick, 30000);
+idb('video').then(v => {
+  if (v && v.day === day()) { saved = v; showSaved(); }
+  nextDay();
+});
+</script>
+</body>
+</html>
